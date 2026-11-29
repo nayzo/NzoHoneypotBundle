@@ -56,7 +56,8 @@ class TestKernel extends Kernel
             'php_errors' => ['log' => true],
             'form' => ['enabled' => true],
             'validation' => ['enabled' => true],
-            'csrf_protection' => false,
+            'csrf_protection' => true,
+            'session' => ['storage_factory_id' => 'session.storage.factory.mock_file'],
         ]);
         $container->extension('twig', ['default_path' => __DIR__]);
 
