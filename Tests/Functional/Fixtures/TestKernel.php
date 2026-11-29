@@ -46,6 +46,15 @@ class TestKernel extends Kernel
         return $this->cacheDir . '/log';
     }
 
+    /**
+     * Each test boots a kernel in its own cache directory: a unique container class keeps
+     * the lazy proxies of a previous kernel, whose directory was removed, out of the autoloader.
+     */
+    protected function getContainerClass(): string
+    {
+        return parent::getContainerClass() . substr(hash('xxh128', $this->cacheDir), 0, 8);
+    }
+
     protected function configureContainer(ContainerConfigurator $container): void
     {
         $container->extension('framework', [
